@@ -75,3 +75,35 @@ AI-Image-Authenticator/
 ├── test_setup.py
 ├── .gitignore
 └── README.md
+
+## ▶️ Run Locally
+
+```bash
+git clone https://github.com/ksanjay4829-design/AI-Image-Authenticator.git
+cd AI-Image-Authenticator
+pip install -r requirements.txt
+uvicorn backend.main:app --reload
+```
+
+The API starts at `http://127.0.0.1:8000`, with interactive docs at `/docs`.
+
+The frontend calls the hosted backend by default. To use your local one, set `API_URL` in `frontend/script.js` to `http://127.0.0.1:8000`, then:
+
+```bash
+python -m http.server 5500 -d frontend
+```
+
+Open `http://127.0.0.1:5500`.
+
+## 🔌 API
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/health` | Check the model is loaded |
+| POST | `/predict` | Upload a JPG, PNG or WEBP as `file`; returns prediction and confidence |
+
+## 🧪 Training
+
+Put images in one folder per class under `dataset/` and run `python model/train.py`. It fine-tunes a pretrained ResNet18 for 10 epochs with an 80/20 train/validation split. The API expects the classes in this order: AI first, real second.
+
+To test a single image: `python model/predict.py path/to/image.jpg`
